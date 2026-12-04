@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#141418">
+<title>FloatPlay</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="image/fp_web_icon_32.png">
+<link rel="apple-touch-icon" href="image/fp_web_icon_180.png">
+<link rel="stylesheet" href="fp_web.css">
+</head>
+<body class="fp_body">
+<div class="fp_app">
+
+  <header class="fp_head">
+    <img class="fp_head_logo" src="image/fp_web_icon_180.png" alt="">
+    <div class="fp_head_text">
+      <h1 class="fp_head_title">FloatPlay</h1>
+      <p class="fp_head_sub">내 전용 유튜브 플레이어 · 웹 버전</p>
+    </div>
+    <button type="button" class="fp_head_btn" id="fp_open_set" aria-label="설정">설정</button>
+  </header>
+
+  <form class="fp_input_box" id="fp_input_form" autocomplete="off">
+    <input class="fp_input_text" id="fp_input_text" type="text" inputmode="url" placeholder="유튜브 주소 또는 검색어" enterkeyhint="go">
+    <div class="fp_input_btns">
+      <button type="button" class="fp_btn fp_btn_line" id="fp_paste_btn">붙여넣기</button>
+      <button type="button" class="fp_btn fp_btn_line" id="fp_search_btn">검색</button>
+      <button type="submit" class="fp_btn fp_btn_main">▶ 재생</button>
+    </div>
+  </form>
+
+  <section class="fp_player_area" id="fp_player_area">
+    <div class="fp_player_empty" id="fp_player_empty">주소를 넣고 재생을 누르면 여기에 플레이어가 뜹니다</div>
+    <div class="fp_player_win" id="fp_player_win">
+      <div class="fp_win_bar" id="fp_win_bar">
+        <span class="fp_win_title" id="fp_win_title">FloatPlay</span>
+        <button type="button" class="fp_win_btn" id="fp_mini_btn" aria-label="작은 창">▭</button>
+        <button type="button" class="fp_win_btn" id="fp_bubble_btn" aria-label="아이콘으로 숨기기">▁</button>
+        <button type="button" class="fp_win_btn" id="fp_alpha_btn" aria-label="투명도">◐</button>
+        <button type="button" class="fp_win_btn" id="fp_close_btn" aria-label="닫기">✕</button>
+      </div>
+      <div class="fp_win_video" id="fp_win_video">
+        <div class="fp_yt_box" id="fp_yt_box"></div>
+      </div>
+      <div class="fp_ctrl_row">
+        <button type="button" class="fp_ctrl_btn" id="fp_prev_btn" aria-label="이전">⏮</button>
+        <button type="button" class="fp_ctrl_btn" id="fp_back_btn">-10초</button>
+        <button type="button" class="fp_ctrl_btn fp_ctrl_play" id="fp_toggle_btn" aria-label="재생/일시정지">▶</button>
+        <button type="button" class="fp_ctrl_btn" id="fp_fwd_btn">+10초</button>
+        <button type="button" class="fp_ctrl_btn" id="fp_next_btn" aria-label="다음">⏭</button>
+        <button type="button" class="fp_ctrl_btn fp_ctrl_loop" id="fp_loop_btn">반복</button>
+      </div>
+    </div>
+    <p class="fp_msg_box" id="fp_msg_box"></p>
+  </section>
+
+  <section class="fp_search_area" id="fp_search_area">
+    <div class="fp_sec_head">
+      <h2 class="fp_sec_title" id="fp_search_title">검색 결과</h2>
+      <button type="button" class="fp_sec_link" id="fp_search_close">닫기</button>
+    </div>
+    <ul class="fp_result_list" id="fp_result_list"></ul>
+  </section>
+
+  <section class="fp_recent_area" id="fp_recent_area">
+    <div class="fp_sec_head">
+      <h2 class="fp_sec_title">최근 재생</h2>
+      <button type="button" class="fp_sec_link" id="fp_recent_clear">모두 지우기</button>
+    </div>
+    <ul class="fp_result_list" id="fp_recent_list"></ul>
+  </section>
+
+  <section class="fp_guide_area">
+    <h2 class="fp_sec_title">아이폰에서 다른 앱 위에 띄우기 · 백그라운드 재생</h2>
+    <ol class="fp_guide_list">
+      <li class="fp_guide_item"><b>Safari에서</b> 이 페이지를 여세요 (즐겨찾기 추천). 홈 화면에 추가한 아이콘이 Safari 주소창 없이 앱처럼 열리면 iOS가 PiP를 막으니, 그때는 Safari로 여세요.</li>
+      <li class="fp_guide_item">재생 후 유튜브 플레이어 오른쪽 아래 <b>⛶ 전체화면</b>을 누르세요.</li>
+      <li class="fp_guide_item">전체화면에서 <b>PiP 버튼</b>을 누르거나, 재생 중에 <b>홈으로 쓸어 올리면</b> 작은 창(화면 속 화면)으로 떠서 다른 앱 위에서 계속 재생됩니다.</li>
+      <li class="fp_guide_item">화면을 껐을 때 소리가 멈추면 잠금화면의 <b>▶</b>를 눌러 보세요 (iOS 버전에 따라 다를 수 있음).</li>
+    </ol>
+    <h2 class="fp_sec_title">유튜브 앱 [공유] → 바로 재생 (단축어)</h2>
+    <ol class="fp_guide_list">
+      <li class="fp_guide_item">단축어 앱 → + → ⓘ → <b>공유 시트에 표시</b> 켜기</li>
+      <li class="fp_guide_item">동작 <b>URL 인코딩</b> (입력: 단축어 입력)</li>
+      <li class="fp_guide_item">동작 <b>URL</b> → 아래 주소 뒤에 「URL 인코딩된 텍스트」 변수</li>
+      <li class="fp_guide_item">동작 <b>URL 열기</b></li>
+    </ol>
+    <div class="fp_copy_row">
+      <code class="fp_copy_text" id="fp_share_url"></code>
+      <button type="button" class="fp_btn fp_btn_line" id="fp_share_copy">복사</button>
+    </div>
+  </section>
+
+  <p class="fp_foot">유튜브 공식 IFrame 플레이어로 재생합니다. 업로더가 외부 재생을 막은 영상(오류 101/150)은 재생되지 않습니다. 개인용.</p>
+</div>
+
+<button type="button" class="fp_bubble" id="fp_bubble" aria-label="플레이어 다시 보이기">▶</button>
+<div class="fp_toast" id="fp_toast"></div>
+
+<div class="fp_sheet" id="fp_sheet">
+  <div class="fp_sheet_box">
+    <div class="fp_sec_head">
+      <h2 class="fp_sec_title">설정</h2>
+      <button type="button" class="fp_sec_link" id="fp_close_set">닫기</button>
+    </div>
+    <label class="fp_set_row"><span class="fp_set_label">검색 결과를 누르면 바로 재생</span><input type="checkbox" class="fp_set_check" id="fp_set_autoplay"></label>
+    <label class="fp_set_row"><span class="fp_set_label">재생할 때 작은 창으로 시작</span><input type="checkbox" class="fp_set_check" id="fp_set_startmini"></label>
+    <label class="fp_set_row"><span class="fp_set_label">아이콘을 가장자리에 반쯤 숨기기</span><input type="checkbox" class="fp_set_check" id="fp_set_edge"></label>
+    <div class="fp_set_block">
+      <span class="fp_set_label">아이콘 불투명도 <b id="fp_set_alpha_val"></b>%</span>
+      <input type="range" class="fp_set_range" id="fp_set_alpha" min="10" max="100" step="5">
+    </div>
+    <div class="fp_set_block">
+      <span class="fp_set_label">유튜브 API 키 (앱 안 검색용, 선택)</span>
+      <input type="text" class="fp_input_text fp_set_key" id="fp_set_key" placeholder="없으면 검색은 유튜브 새 탭으로 열림" autocapitalize="off" spellcheck="false">
+      <p class="fp_set_note">Google Cloud 콘솔에서 'YouTube Data API v3'를 켜고 만든 API 키를 넣으면 이 페이지 안에서 검색됩니다. 키는 이 브라우저에만 저장됩니다.</p>
+    </div>
+  </div>
+</div>
+
+<script src="fp_web.js"></script>
+</body>
+</html>

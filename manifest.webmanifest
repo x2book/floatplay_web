@@ -1,0 +1,13 @@
+{
+  "name": "FloatPlay",
+  "short_name": "FloatPlay",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#0f0f12",
+  "theme_color": "#141418",
+  "icons": [
+    { "src": "image/fp_web_icon_180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "image/fp_web_icon_512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
